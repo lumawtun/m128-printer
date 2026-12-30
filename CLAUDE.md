@@ -75,6 +75,14 @@ The bytes start right after the last comma of `BITMAP`. This was checked against
 - Labels are limited (the roll started at 100). Check output in a simulated render before printing, and print one copy at a time.
 - Let the head cool between dark prints. A flashing red status light means overheating or out of paper.
 
+## Language and remote printing
+
+- English / Burmese toggle. English text lives in the HTML (`data-t`) and `EN`; Burmese in `MY`. Add both when adding text. The Burmese has not been checked by a native speaker yet.
+- "Print from far away": the printer side makes a link ending in `#send=<secret>`. That link opens a sender-only page, in Burmese by default. The secret never goes in the repo.
+- The sender dithers the photo, then sends the 9600-byte label as 4 AES-GCM encrypted messages through ntfy.sh (`RELAY`). Topic and key are both derived from the secret. ntfy.sh keeps messages about 12 hours and has per-visitor limits. Each message must stay under 4096 bytes.
+- The printer side must have the page open, connected and receiving. It approves each label unless "Print as they arrive" is on (10 an hour at most).
+- To self-host later, run ntfy and change `RELAY`.
+
 ## Doom notes
 
 - Rated speed is 70 mm/s, so about 2 labels per second at best before Bluetooth time. Each frame is about 11.5 KB.

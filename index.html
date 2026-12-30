@@ -25,36 +25,88 @@ label.row{display:grid;grid-template-columns:1fr 92px;gap:12px;align-items:cente
 label.row small{display:block;font-size:14px}
 input[type=number]{min-height:44px;font-size:16px;width:100%;border:2px solid var(--ink);border-radius:8px;padding:4px 8px;background:#fff;color:var(--ink)}
 input[type=checkbox]{width:28px;height:28px;accent-color:var(--ink);justify-self:end}
+header{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:14px}
+header h1{margin:0}
+#lang{width:auto;min-height:44px;font-size:16px;flex:none}
+:lang(my){line-height:1.8}
+:lang(my) h1{font-size:26px;line-height:1.5}
+.sender .own,body:not(.sender) .far{display:none!important}
+.got{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;padding:12px 0;border-top:2px solid var(--line)}
+.got canvas{width:120px;background:#fff;border-radius:6px}
+.got .stack{margin:0}.got button{min-height:44px}
+.link{width:100%;min-height:44px;font:14px ui-monospace,monospace;border:2px solid var(--ink);border-radius:8px;padding:6px 8px;background:#fff;color:var(--ink)}
+[hidden]{display:none!important}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 </style></head><body><main>
-<h1>M128 photo printer</h1>
+<header><h1 data-t="title">M128 photo printer</h1><button id="lang" type="button" lang="my">မြန်မာ</button></header>
 <div class="slot"><canvas id="cv" width="320" height="240" aria-label="Preview of the label"></canvas></div><div class="lip"></div>
-<p id="msg" role="status">Choose a photo. It gets corrected for this printer by itself.</p>
+<p id="msg" role="status"></p>
 <progress id="bar" max="1" value="0" hidden></progress>
 <div class="stack">
-<label class="pick">Choose photo<input id="file" type="file" accept="image/*"></label>
-<div class="two"><button id="zout">Zoom out</button><button id="zin">Zoom in</button></div>
-<button id="go" class="main" disabled>Print</button>
-<button id="conn">Connect to M128</button>
+<label class="pick"><span data-t="pick">Choose photo</span><input id="file" type="file" accept="image/*"></label>
+<div class="two"><button id="zout" data-t="zout">Zoom out</button><button id="zin" data-t="zin">Zoom in</button></div>
+<button id="post" class="main far" data-t="post" disabled>Send to the printer</button>
+<button id="go" class="main own" data-t="go" disabled>Print</button>
+<button id="conn" class="own">Connect to M128</button>
 </div>
-<details open><summary>First time setup</summary>
-<p>Print this once. It shows where the label sits under the print head, so photos land centered.</p>
-<button id="align">Print alignment label</button>
-<div class="stack"><button id="shades">Print shade test</button></div>
+<details class="own" id="family"><summary data-t="famH">Print from far away</summary>
+<p data-t="famP">Send the link to family. They pick a photo, and it prints here while this page is open and connected.</p>
+<div class="stack"><button id="mk" data-t="mk">Make a family link</button></div>
+<div id="hub" hidden>
+<div class="stack"><input id="url" class="link" readonly aria-label="Family link"><div class="two"><button id="copy" data-t="copy">Copy link</button><button id="renew" data-t="renew">Replace link</button></div>
+<p data-t="warn" style="margin:0">Anyone with this link can send prints. Replacing it stops the old one.</p>
+<button id="listen" class="main" data-t="listen">Start receiving</button></div>
+<label class="row"><span><span data-t="auto">Print as they arrive</span><small data-t="autoS">Up to 10 an hour. Off: you approve each one</small></span><input id="auto" type="checkbox"></label>
+<p id="lmsg" role="status"></p><div id="inbox"></div></div>
 </details>
-<details><summary>Printer settings</summary>
-<label class="row"><span>Left edge, mm<small>Where the label starts on the head</small></span><input id="dx" type="number" step="0.5" min="0" max="20"></label>
-<label class="row"><span>Up or down, mm<small>Positive moves the print later on the label</small></span><input id="dy" type="number" step="0.5" min="-10" max="10"></label>
-<label class="row"><span>Overall darkness<small>-5 is lighter, 5 is darker</small></span><input id="dark" type="number" step="1" min="-5" max="5"></label>
-<label class="row"><span>Heat<small>Density sent to the printer, 0 to 15</small></span><input id="heat" type="number" step="1" min="0" max="15"></label>
-<label class="row"><span>Gap between labels, mm</span><input id="gap" type="number" step="0.5" min="0" max="10"></label>
-<label class="row"><span>Turn print upside down</span><input id="flip" type="checkbox"></label>
-<label class="row"><span>Turn tall photos sideways<small>Fills the whole label</small></span><input id="side" type="checkbox"></label>
-<button id="reset">Reset settings</button>
+<details class="own" open><summary data-t="setH">First time setup</summary>
+<p data-t="setP">Print this once. It shows where the label sits under the print head, so photos land centered.</p>
+<button id="align" data-t="align">Print alignment label</button>
+<div class="stack"><button id="shades" data-t="shades">Print shade test</button></div>
+</details>
+<details class="own"><summary data-t="cfgH">Printer settings</summary>
+<label class="row"><span><span data-t="dx">Left edge, mm</span><small data-t="dxS">Where the label starts on the head</small></span><input id="dx" type="number" step="0.5" min="0" max="20"></label>
+<label class="row"><span><span data-t="dy">Up or down, mm</span><small data-t="dyS">Positive moves the print later on the label</small></span><input id="dy" type="number" step="0.5" min="-10" max="10"></label>
+<label class="row"><span><span data-t="dark">Overall darkness</span><small data-t="darkS">-5 is lighter, 5 is darker</small></span><input id="dark" type="number" step="1" min="-5" max="5"></label>
+<label class="row"><span><span data-t="heat">Heat</span><small data-t="heatS">Density sent to the printer, 0 to 15</small></span><input id="heat" type="number" step="1" min="0" max="15"></label>
+<label class="row"><span data-t="gap">Gap between labels, mm</span><input id="gap" type="number" step="0.5" min="0" max="10"></label>
+<label class="row"><span data-t="flip">Turn print upside down</span><input id="flip" type="checkbox"></label>
+<label class="row"><span><span data-t="side">Turn tall photos sideways</span><small data-t="sideS">Fills the whole label</small></span><input id="side" type="checkbox"></label>
+<button id="reset" data-t="reset">Reset settings</button>
 </details>
 </main><script>
 {
 const $=i=>document.getElementById(i), W=320, H=240, HEAD=384;
+
+// ---------- words ----------
+const MY={title:'M128 ဓာတ်ပုံ ပရင်တာ',pick:'ဓာတ်ပုံ ရွေးရန်',zout:'ချုံ့ရန်',zin:'ချဲ့ရန်',go:'ပရင့်ထုတ်ရန်',post:'ပရင်တာသို့ ပို့ရန်',
+conn:'M128 နှင့် ချိတ်ဆက်ရန်',conned:'ချိတ်ဆက်ပြီး',hello:'ဓာတ်ပုံတစ်ပုံ ရွေးပါ။ ပရင်တာနှင့် ကိုက်ညီအောင် အလိုအလျောက် ပြင်ပေးပါမည်။',
+ready:'အဆင်သင့်ဖြစ်ပါပြီ။ ပုံကို ဖိဆွဲ၍ ရွှေ့နိုင်ပါသည်။',badpic:'ဤပုံကို ဖွင့်၍ မရပါ။ JPG သို့မဟုတ် PNG ပုံဖြင့် ထပ်စမ်းပါ။',
+connecting:'ချိတ်ဆက်နေသည်...',sending:'ပို့နေသည်...',okconn:'ချိတ်ဆက်ပြီးပါပြီ။ ပရင့်ထုတ်နိုင်ပါပြီ။',nopick:'ပရင်တာ မရွေးရသေးပါ။',
+sent:'ပို့ပြီးပါပြီ။ ပရင့်ထွက်သည်အထိ ခဏစောင့်ပါ။',sentA:'ပို့ပြီးပါပြီ။ လေဘယ်၏ ဘယ်ဘက်အစွန်းရှိ နံပါတ်ကို မှတ်ထားပါ။',sentS:'အရောင်အနုအရင့် စမ်းသပ်လေဘယ် ပို့ပြီးပါပြီ။',
+noBT:'ဤဘရောက်ဇာတွင် ဘလူးတုသ် အသုံးပြု၍ မရပါ။ Android ဖုန်းရှိ Chrome ဖြင့် ဖွင့်ပါ။',noHTTPS:'ဘလူးတုသ်သုံးရန် https လိပ်စာ လိုအပ်ပါသည်။',
+noopen:'ပရင်တာကို ချိတ်ဆက်၍ မရပါ။ ပရင်တာကို ပိတ်ပြီး ပြန်ဖွင့်ပါ။ Print Master ကို ပိတ်ထားပြီး ထပ်စမ်းပါ။',
+famH:'အဝေးမှ ပရင့်ထုတ်ရန်',famP:'ဤလင့်ခ်ကို မိသားစုထံ ပို့ပါ။ သူတို့ ဓာတ်ပုံရွေးပြီး ပို့လျှင် ဤစာမျက်နှာ ဖွင့်ထားပြီး ပရင်တာ ချိတ်ဆက်ထားစဉ် ဤနေရာတွင် ပရင့်ထွက်ပါမည်။',
+mk:'မိသားစုလင့်ခ် ပြုလုပ်ရန်',copy:'လင့်ခ် ကူးယူရန်',copied:'ကူးယူပြီးပါပြီ။',renew:'လင့်ခ်အသစ် လဲရန်',warn:'ဤလင့်ခ်ရှိသူတိုင်း ပုံပို့နိုင်ပါသည်။ လင့်ခ်အသစ်လဲလျှင် လင့်ခ်ဟောင်း အလုပ်မလုပ်တော့ပါ။',
+listen:'စတင် လက်ခံရန်',stop:'လက်ခံခြင်း ရပ်ရန်',auto:'ရောက်သည်နှင့် ပရင့်ထုတ်ရန်',autoS:'တစ်နာရီလျှင် ၁၀ ပုံအထိ။ ပိတ်ထားလျှင် တစ်ပုံချင်း ခွင့်ပြုရပါမည်',
+wait:'ဓာတ်ပုံများကို စောင့်နေသည်။',lost:'အင်တာနက် ပြတ်နေသည်။ ပြန်ချိတ်နေသည်...',got:'{t} တွင် ရောက်ရှိသည်',print1:'ပရင့်ထုတ်ရန်',del:'ဖျက်ရန်',
+posted:'ပို့ပြီးပါပြီ။ ပရင်တာဘက်မှ လက်ခံသည့်အခါ ပရင့်ထွက်ပါမည်။ ၁၂ နာရီအထိ စောင့်ပေးပါမည်။',printed:'သင့်ဓာတ်ပုံကို ပရင်တာသို့ ပို့ပြီးပါပြီ။',postfail:'ပို့၍ မရပါ။ အင်တာနက်ကို စစ်ဆေးပါ။ VPN ဖွင့်ပြီး ထပ်စမ်းကြည့်ပါ။',badlink:'ဤလင့်ခ် မမှန်ပါ။ လင့်ခ်အသစ် တောင်းပါ။',
+setH:'ပထမဆုံး ပြင်ဆင်ခြင်း',setP:'ဤလေဘယ်ကို တစ်ကြိမ် ပရင့်ထုတ်ပါ။ ဓာတ်ပုံများ အလယ်တည့်တည့် ကျစေရန် လေဘယ်၏ နေရာကို ပြပါသည်။',align:'နေရာချိန်ညှိ လေဘယ် ထုတ်ရန်',shades:'အရောင်အနုအရင့် စမ်းရန်',
+cfgH:'ပရင်တာ ဆက်တင်များ',dx:'ဘယ်ဘက်အစွန်း (မီလီမီတာ)',dxS:'လေဘယ် စတင်သည့်နေရာ',dy:'အပေါ် / အောက် (မီလီမီတာ)',dyS:'အပေါင်းဂဏန်းက ပုံကို နောက်သို့ ရွှေ့ပေးသည်',dark:'အမှောင် အလင်း',darkS:'-5 က ပိုလင်း၊ 5 က ပိုမှောင်',
+heat:'အပူ',heatS:'ပရင်တာသို့ ပို့သော density၊ 0 မှ 15',gap:'လေဘယ်များကြား အကွာ (မီလီမီတာ)',flip:'ပုံကို ဇောက်ထိုး လှည့်ရန်',side:'ထောင်လိုက်ပုံကို ဘေးတိုက် လှည့်ရန်',sideS:'လေဘယ် အပြည့် ဖြည့်ပေးသည်',reset:'မူလအတိုင်း ပြန်ထားရန်'};
+const EN={conn:'Connect to M128',conned:'Connected',hello:'Choose a photo. It gets corrected for this printer by itself.',ready:'Ready. Drag the picture to move it.',badpic:'That picture could not be opened. Try a JPG or PNG.',
+connecting:'Connecting...',sending:'Sending...',okconn:'Connected. Ready to print.',nopick:'No printer chosen.',sent:'Sent. Give it a moment to print.',sentA:'Sent. Note the number at the left edge of the label.',sentS:'Sent the shade test.',
+noBT:'This browser has no Web Bluetooth. Open this page in Chrome on Android.',noHTTPS:'Bluetooth needs an https address. Host this page first, then open it in Chrome.',noopen:'Could not open the printer. Turn it off and on, close Print Master and nRF Connect, then try again.',
+copied:'Copied.',stop:'Stop receiving',wait:'Waiting for photos.',lost:'Connection lost. Reconnecting...',got:'Arrived {t}',print1:'Print',del:'Delete',
+posted:'Sent. It prints once the printer side accepts it, and waits up to 12 hours.',printed:'Your photo was sent to the printer.',postfail:'Could not send. Check the internet, or turn on a VPN and try again.',badlink:'This link is not valid. Ask for a new one.'};
+document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.textContent);
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const secretIn=(location.hash.match(/^#send=([\w-]+)$/)||[])[1], far=location.hash.startsWith('#send=');
+let L=LS.get('m128lang')||(far?'my':'en'), last=['hello'];
+const t=(k,v)=>(L=='my'&&MY[k]||EN[k]||k).replace('{t}',v||'');
+function words(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $('lang').textContent=L=='my'?'English':'မြန်မာ';$('lang').lang=L=='my'?'en':'my';document.title=t('title');
+  $('conn').textContent=t(out?'conned':'conn');$('listen').textContent=t(es?'stop':'listen');say(...last);showBox()}
 // ---------- settings ----------
 const DEF={dx:8,dy:0,dark:0,heat:2,gap:5,flip:false,side:true};
 let S={...DEF}; try{S={...DEF,...JSON.parse(localStorage.getItem('m128')||'{}')}}catch(e){}
@@ -67,7 +119,7 @@ for(const k in DEF)$(k).addEventListener('change',e=>{
   keep();if(k=='side')resetView();draw()});
 $('reset').onclick=()=>{S={...DEF};keep();show();resetView();draw()};
 show();
-const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''};
+const say=(k,bad)=>{last=[k,bad];$('msg').textContent=t(k);$('msg').className=bad?'bad':''};
 
 // ---------- calibration, measured from this printer's own shade test ----------
 // [fraction of dots sent, how dark it really comes out]
@@ -121,17 +173,19 @@ function photoDots(){
   const t=tone(place()),p=Math.pow(1.13,-S.dark);
   return dither(t.map(v=>v>=.985?0:dotsFor(1-Math.pow(Math.pow(v,1/p),1.9))))}
 let dots=null;
-function paint(o){ // preview with the heat bleed, so it looks like the real print
-  const c=$('cv').getContext('2d'),m=c.createImageData(W,H),at=(x,y)=>x>=0&&x<W&&y>=0&&y<H?o[y*W+x]:0;
+function paint(o,cv=$('cv')){ // preview with the heat bleed, so it looks like the real print
+  const c=cv.getContext('2d'),m=c.createImageData(W,H),at=(x,y)=>x>=0&&x<W&&y>=0&&y<H?o[y*W+x]:0;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,k=at(x-1,y)+at(x+1,y)+at(x,y-1)+at(x,y+1);
     const v=o[i]?20:Math.max(20,255-k*78);m.data[i*4]=m.data[i*4+1]=m.data[i*4+2]=v;m.data[i*4+3]=255}
   c.putImageData(m,0,0)}
 let raf=0;
 function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(img){dots=photoDots();paint(dots)}})}
+async function openPic(f){try{return await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){
+  const i=new Image(),u=URL.createObjectURL(f);i.src=u;try{await i.decode()}finally{URL.revokeObjectURL(u)}return i}}
 $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
-  try{img=await createImageBitmap(f,{imageOrientation:'from-image'});resetView();draw();$('go').disabled=false;
-    say('Ready. Drag the picture to move it, then print.')}
-  catch(x){say('That picture could not be opened. Try a JPG or PNG.',true)}
+  try{img=await openPic(f);resetView();draw();$('go').disabled=$('post').disabled=false;
+    say('ready')}
+  catch(x){say('badpic',true)}
   e.target.value=''};
 $('zin').onclick=()=>{view.z=Math.min(5,view.z*1.2);draw()};
 $('zout').onclick=()=>{view.z=Math.max(.5,view.z/1.2);draw()};
@@ -173,16 +227,16 @@ const DOORS=[[0x18f0,0x2af1],['49535343-fe7d-4ae5-8fa9-9fafd205e455','49535343-8
 let dev=null,out=null,size=128,busy=false;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function connect(){
-  if(!navigator.bluetooth)throw Error(isSecureContext?'This browser has no Web Bluetooth. Open this page in Chrome on Android.':'Bluetooth needs an https address. Host this page first, then open it in Chrome.');
+  if(!navigator.bluetooth)throw Error(isSecureContext?'noBT':'noHTTPS');
   if(dev?.gatt.connected&&out)return;
   if(!dev){dev=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'M128'}],optionalServices:DOORS.map(d=>d[0])});
-    dev.addEventListener('gattserverdisconnected',()=>{out=null;$('conn').textContent='Connect to M128'})}
-  say('Connecting...');out=null;let err;
+    dev.addEventListener('gattserverdisconnected',()=>{out=null;$('conn').textContent=t('conn')})}
+  say('connecting');out=null;let err;
   for(let n=0;n<3&&!out;n++){try{const g=await dev.gatt.connect();await wait(200);
     for(const [s,c] of DOORS){try{out=await(await g.getPrimaryService(s)).getCharacteristic(c);break}catch(e){err=e}}
   }catch(e){err=e;await wait(500)}}
-  if(!out){dev=null;throw Error('Could not open the printer: '+(err?.message||'unknown')+'. Turn it off and on, close Print Master and nRF Connect, then try again.')}
-  size=128;$('conn').textContent='Connected'}
+  if(!out){dev=null;console.warn(err);throw Error('noopen')}
+  size=128;$('conn').textContent=t('conned')}
 async function send(b){
   $('bar').hidden=false;
   for(let i=0;i<b.length;){const part=b.slice(i,i+size);
@@ -190,15 +244,102 @@ async function send(b){
     catch(e){if(i==0&&size>20){size=20;continue}throw e}
     i+=part.length;$('bar').value=i/b.length}}
 async function run(make,done){
-  if(busy)return;busy=true;const bs=['go','conn','align','shades'],was=bs.map(b=>$(b).disabled);bs.forEach(b=>$(b).disabled=true);
-  try{await connect();if(make){say('Sending...');await send(make());say(done)}else say('Connected. Ready to print.')}
-  catch(e){e.name=='NotFoundError'?say('No printer chosen.'):say(e.message,true);if(e.name=='NotFoundError')dev=null}
-  finally{busy=false;bs.forEach((b,i)=>$(b).disabled=was[i]);if(img)$('go').disabled=false;$('bar').hidden=true;$('bar').value=0}}
+  if(busy)return false;let ok=false;busy=true;const bs=['go','conn','align','shades'],was=bs.map(b=>$(b).disabled);bs.forEach(b=>$(b).disabled=true);
+  try{await connect();if(make){say('sending');await send(make());ok=true;say(done)}else say('okconn')}
+  catch(e){e.name=='NotFoundError'?say('nopick'):say(e.message,true);if(e.name=='NotFoundError')dev=null}
+  finally{busy=false;bs.forEach((b,i)=>$(b).disabled=was[i]);if(img)$('go').disabled=false;$('bar').hidden=true;$('bar').value=0}return ok}
 const ox=()=>Math.round(S.dx*8),oy=()=>Math.round(S.dy*8);
 $('conn').onclick=()=>run();
-$('go').onclick=()=>run(()=>job(dots||photoDots(),W,ox(),oy()),'Sent. Give it a moment to print.');
-$('align').onclick=()=>run(()=>job(ruler(),HEAD,0,0),'Sent. Note the number at the left edge of the label.');
-$('shades').onclick=()=>run(()=>job(shadeSheet(),W,ox(),oy()),'Sent the shade test.');
+$('go').onclick=()=>run(()=>job(dots||photoDots(),W,ox(),oy()),'sent');
+$('align').onclick=()=>run(()=>job(ruler(),HEAD,0,0),'sentA');
+$('shades').onclick=()=>run(()=>job(shadeSheet(),W,ox(),oy()),'sentS');
+
+// ---------- printing from far away ----------
+// Labels are encrypted here with a key that lives only in the link (the part after #, which browsers
+// never send to a server). The relay only passes on scrambled pieces and drops them after about 12 hours.
+const RELAY='https://ntfy.sh', PART=2800;
+const b64=u=>btoa(String.fromCharCode(...u)), un64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+const url64=u=>b64(u).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''), hex=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function room(secret){
+  const h=async p=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc(p+secret)));
+  return{topic:'m128-'+hex(await h('topic:')).slice(0,40),key:await crypto.subtle.importKey('raw',await h('key:'),'AES-GCM',false,['encrypt','decrypt'])}}
+async function put(r,bytes){
+  const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},r.key,bytes));
+  const m=new Uint8Array(12+c.length);m.set(iv);m.set(c,12);
+  for(let n=0;;n++){try{const a=await fetch(RELAY+'/'+r.topic,{method:'POST',body:b64(m)});if(a.ok)return;throw Error('relay '+a.status)}
+    catch(e){if(n==3)throw e;await wait(1500*(n+1))}}}
+async function open1(r,s){try{const m=un64(s);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:m.slice(0,12)},r.key,m.slice(12)))}catch(e){return null}}
+const pack=o=>{const b=new Uint8Array(W*H/8);o.forEach((v,i)=>{if(v)b[i>>3]|=128>>(i&7)});return b};
+const unpack=b=>{const o=new Uint8Array(W*H);for(let i=0;i<o.length;i++)o[i]=b[i>>3]>>(7-(i&7))&1;return o};
+// piece: [1 = label, 2 = printed][8 byte id][index][count][data]
+async function post(r,o){
+  const b=pack(o),id=crypto.getRandomValues(new Uint8Array(8)),n=Math.ceil(b.length/PART);
+  $('bar').hidden=false;
+  try{for(let i=0;i<n;i++){const d=b.slice(i*PART,(i+1)*PART),m=new Uint8Array(11+d.length);m[0]=1;m.set(id,1);m[9]=i;m[10]=n;m.set(d,11);await put(r,m);$('bar').value=(i+1)/n}}
+  finally{$('bar').hidden=true;$('bar').value=0}
+  return hex(id)}
+function follow(r,since,fn,state){
+  const e=new EventSource(RELAY+'/'+r.topic+'/sse?since='+since);let q=Promise.resolve();
+  e.onopen=()=>state&&state(true);e.onerror=()=>state&&state(false);
+  e.onmessage=x=>{let m;try{m=JSON.parse(x.data)}catch(z){return}if(m.event=='message'&&m.message)q=q.then(async()=>{const p=await open1(r,m.message);if(p&&p.length>=11)await fn(p,m.time)}).catch(console.warn)};
+  return e}
+
+// their side
+const mine=new Set();let ackES=null;
+$('post').onclick=async()=>{
+  if(busy||!dots)return;busy=true;$('post').disabled=true;say('sending');
+  try{const r=await room(secretIn);mine.add(await post(r,dots));say('posted');
+    ackES??=follow(r,'1m',p=>{if(p[0]==2&&mine.has(hex(p.slice(1,9))))say('printed')})}
+  catch(e){console.warn(e);say('postfail',true)}finally{busy=false;$('post').disabled=false}};
+
+// printer side
+let es=null,hub=null,box=[],parts={},lock=null,times=[];
+const doneIds=()=>{try{return JSON.parse(LS.get('m128done')||'[]')}catch(e){return[]}};
+const finish=id=>{LS.set('m128done',JSON.stringify([...doneIds(),id].slice(-300)));box=box.filter(b=>b.id!=id);showBox()};
+function family(){const s=LS.get('m128secret');$('hub').hidden=!s;$('mk').hidden=!!s;if(s)$('url').value=location.origin+location.pathname+'#send='+s}
+const fresh=()=>{stopAll();LS.set('m128secret',url64(crypto.getRandomValues(new Uint8Array(24))));box=[];parts={};family();showBox()};
+$('mk').onclick=fresh;$('renew').onclick=fresh;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').value)}catch(e){$('url').select();document.execCommand('copy')}$('copy').textContent=t('copied');setTimeout(()=>$('copy').textContent=t('copy'),1500)};
+$('auto').checked=LS.get('m128auto')=='1';$('auto').onchange=e=>{LS.set('m128auto',e.target.checked?'1':'0');autoPrint()};
+const awake=async()=>{try{lock=await navigator.wakeLock.request('screen')}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(es&&!document.hidden)awake()});
+function stopAll(){es?.close();es=null;lock?.release().catch(()=>{});lock=null;$('listen').textContent=t('listen');$('lmsg').textContent=''}
+$('listen').onclick=async()=>{
+  if(es)return stopAll();
+  hub=await room(LS.get('m128secret'));awake();parts={};
+  es=follow(hub,'12h',(p,when)=>{
+    if(p[0]!=1)return;const id=hex(p.slice(1,9)),i=p[9],n=p[10];
+    if(n<1||n>8||i>=n||doneIds().includes(id)||box.some(b=>b.id==id))return;
+    const g=parts[id]??=[];g[i]=p.slice(11);
+    if(g.filter(Boolean).length<n)return;delete parts[id];
+    const b=new Uint8Array(W*H/8);if(g.reduce((s,x)=>s+x.length,0)!=b.length)return;
+    let k=0;for(const x of g){b.set(x,k);k+=x.length}
+    box.push({id,raw:p.slice(1,9),o:unpack(b),when});if(box.length>30)box.shift();showBox();autoPrint()},
+    ok=>$('lmsg').textContent=t(ok?'wait':'lost'));
+  $('listen').textContent=t('stop')};
+function showBox(){
+  $('inbox').replaceChildren(...box.map(b=>{const d=document.createElement('div'),c=document.createElement('canvas'),s=document.createElement('div'),w=document.createElement('span'),p=document.createElement('button'),x=document.createElement('button');
+    d.className='got';s.className='stack';c.width=W;c.height=H;paint(b.o,c);
+    w.textContent=t('got',new Date(b.when*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}));
+    p.textContent=t('print1');p.className='main';p.onclick=()=>printOne(b);x.textContent=t('del');x.onclick=()=>finish(b.id);
+    s.append(w,p,x);d.append(c,s);return d}))}
+async function printOne(b){
+  if(!await run(()=>job(b.o,W,ox(),oy()),'sent'))return false;
+  finish(b.id);const m=new Uint8Array(11);m[0]=2;m.set(b.raw,1);put(hub,m).catch(console.warn);return true}
+let looping=false;
+async function autoPrint(){
+  if(looping)return;looping=true;
+  try{while($('auto').checked&&es&&out&&box.length){
+    times=times.filter(x=>Date.now()-x<36e5);if(times.length>=10||busy)break;
+    times.push(Date.now());if(!await printOne(box[0]))break;await wait(4000)}}
+  finally{looping=false}}
+setInterval(autoPrint,15000);
+
+document.body.classList.toggle('sender',far);family();
+$('lang').onclick=()=>{L=L=='my'?'en':'my';LS.set('m128lang',L);words()};
+addEventListener('hashchange',()=>location.reload());
+if(far&&!secretIn){last=['badlink',true];$('file').disabled=true}
+words();
 paint(shadeSheet());
 }
 </script></body></html>
