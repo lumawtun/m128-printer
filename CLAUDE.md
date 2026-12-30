@@ -27,6 +27,8 @@ Do not commit personal photos, the printer's serial number or its Bluetooth addr
 
 - **The page's own print job works** (alignment label printed 29 Dec 2026 from a Windows laptop): connection, 128-byte writes, `SIZE 48 mm`, bitmap polarity and `DIRECTION 0,0` are all right.
 - The label covers about 8.9 mm to 48.5 mm of the head, measured from that ruler. The head ends at 48 mm, so the last 0.5 mm on the right cannot print. Default `dx` = 8.5.
+- Vertical position repeats well: two labels in a row both printed about 0.8 to 1 mm high. Default `dy` = 0.5 centres the photo in what can be printed. The real gap is about 6 mm; `GAP 5 mm` still lines up, so the gap sensor is doing the work.
+- Shade test through our own code at `DENSITY 2` is much lighter than the app's: 5% vanishes, 25% looks lighter than 20%, and 50 to 60% is not solid. So `CAL` (measured through the app) is wrong for our jobs. Next step: heat test at 4, 7 and 10, pick one, then re-measure `CAL`.
 - Single-dot rows printed faint at `DENSITY 2`, while text was solid. Check with the page's shade test before trusting `CAL`.
 - 203 dpi (8 dots per mm). Loaded roll: 40 x 30 mm die-cut labels, so 320 x 240 dots.
 - Only one device can hold the connection. Solid blue power light = connected. Close Print Master, nRF Connect and other tabs first.
@@ -52,8 +54,6 @@ Measured from a phone photo of a test chart printed through Phomemo's app at den
 
 ## Guesses, not yet tested
 
-- Vertical position. The first alignment label printed about 3 mm low, but it was the first print after a self-test, so the paper may have started off position. Needs a second alignment label.
-- Label gap of about 5 mm, estimated from photos. Measure it with a ruler.
 - `DENSITY 2` in TSPL may not equal "2" in Phomemo's app.
 - Whether continuous paper (`GAP 0 mm,0 mm`) works.
 

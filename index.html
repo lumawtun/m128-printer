@@ -62,7 +62,8 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 <details class="own" open><summary data-t="setH">First time setup</summary>
 <p data-t="setP">Print this once. It shows where the label sits under the print head, so photos land centered.</p>
 <button id="align" data-t="align">Print alignment label</button>
-<div class="stack"><button id="shades" data-t="shades">Print shade test</button></div>
+<div class="stack"><button id="shades" data-t="shades">Print shade test</button>
+<button id="heats" data-t="heats">Print heat test (3 labels)</button></div>
 </details>
 <details class="own"><summary data-t="cfgH">Printer settings</summary>
 <label class="row"><span><span data-t="dx">Left edge, mm</span><small data-t="dxS">Where the label starts on the head</small></span><input id="dx" type="number" step="0.5" min="0" max="20"></label>
@@ -92,11 +93,11 @@ mk:'မိသားစုလင့်ခ် ပြုလုပ်ရန်',copy
 listen:'စတင် လက်ခံရန်',stop:'လက်ခံခြင်း ရပ်ရန်',auto:'ရောက်သည်နှင့် ပရင့်ထုတ်ရန်',autoS:'တစ်နာရီလျှင် ၁၀ ပုံအထိ။ ပိတ်ထားလျှင် တစ်ပုံချင်း ခွင့်ပြုရပါမည်',
 wait:'ဓာတ်ပုံများကို စောင့်နေသည်။',lost:'အင်တာနက် ပြတ်နေသည်။ ပြန်ချိတ်နေသည်...',got:'{t} တွင် ရောက်ရှိသည်',print1:'ပရင့်ထုတ်ရန်',del:'ဖျက်ရန်',
 posted:'ပို့ပြီးပါပြီ။ ပရင်တာဘက်မှ လက်ခံသည့်အခါ ပရင့်ထွက်ပါမည်။ ၁၂ နာရီအထိ စောင့်ပေးပါမည်။',printed:'သင့်ဓာတ်ပုံကို ပရင်တာသို့ ပို့ပြီးပါပြီ။',postfail:'ပို့၍ မရပါ။ အင်တာနက်ကို စစ်ဆေးပါ။ VPN ဖွင့်ပြီး ထပ်စမ်းကြည့်ပါ။',badlink:'ဤလင့်ခ် မမှန်ပါ။ လင့်ခ်အသစ် တောင်းပါ။',
-setH:'ပထမဆုံး ပြင်ဆင်ခြင်း',setP:'ဤလေဘယ်ကို တစ်ကြိမ် ပရင့်ထုတ်ပါ။ ဓာတ်ပုံများ အလယ်တည့်တည့် ကျစေရန် လေဘယ်၏ နေရာကို ပြပါသည်။',align:'နေရာချိန်ညှိ လေဘယ် ထုတ်ရန်',shades:'အရောင်အနုအရင့် စမ်းရန်',
+setH:'ပထမဆုံး ပြင်ဆင်ခြင်း',setP:'ဤလေဘယ်ကို တစ်ကြိမ် ပရင့်ထုတ်ပါ။ ဓာတ်ပုံများ အလယ်တည့်တည့် ကျစေရန် လေဘယ်၏ နေရာကို ပြပါသည်။',align:'နေရာချိန်ညှိ လေဘယ် ထုတ်ရန်',shades:'အရောင်အနုအရင့် စမ်းရန်',heats:'အပူအဆင့် စမ်းရန် (လေဘယ် ၃ ခု)',sentH:'လေဘယ် ၃ ခု ပို့ပြီးပါပြီ။ အလင်းညီညီတွင် ဓာတ်ပုံ တစ်ပုံတည်း ရိုက်ပါ။',
 cfgH:'ပရင်တာ ဆက်တင်များ',dx:'ဘယ်ဘက်အစွန်း (မီလီမီတာ)',dxS:'လေဘယ် စတင်သည့်နေရာ',dy:'အပေါ် / အောက် (မီလီမီတာ)',dyS:'အပေါင်းဂဏန်းက ပုံကို နောက်သို့ ရွှေ့ပေးသည်',dark:'အမှောင် အလင်း',darkS:'-5 က ပိုလင်း၊ 5 က ပိုမှောင်',
 heat:'အပူ',heatS:'ပရင်တာသို့ ပို့သော density၊ 0 မှ 15',gap:'လေဘယ်များကြား အကွာ (မီလီမီတာ)',flip:'ပုံကို ဇောက်ထိုး လှည့်ရန်',side:'ထောင်လိုက်ပုံကို ဘေးတိုက် လှည့်ရန်',sideS:'လေဘယ် အပြည့် ဖြည့်ပေးသည်',reset:'မူလအတိုင်း ပြန်ထားရန်'};
 const EN={conn:'Connect to M128',conned:'Connected',hello:'Choose a photo. It gets corrected for this printer by itself.',ready:'Ready. Drag the picture to move it.',badpic:'That picture could not be opened. Try a JPG or PNG.',
-connecting:'Connecting...',sending:'Sending...',okconn:'Connected. Ready to print.',nopick:'No printer chosen.',sent:'Sent. Give it a moment to print.',sentA:'Sent. Note the number at the left edge of the label.',sentS:'Sent the shade test.',
+connecting:'Connecting...',sending:'Sending...',okconn:'Connected. Ready to print.',nopick:'No printer chosen.',sent:'Sent. Give it a moment to print.',sentA:'Sent. Note the number at the left edge of the label.',sentS:'Sent the shade test.',sentH:'Sent 3 labels. Take one photo of all of them in even light.',
 noBT:'This browser has no Web Bluetooth. Open this page in Chrome on Android.',brave:'Brave has Web Bluetooth turned off. Open this page in Chrome or Edge instead.',btOff:'Bluetooth is off or missing on this device. Turn it on, then reload the page.',
 noHTTPS:'Bluetooth needs an https address. Host this page first, then open it in Chrome.',noopen:'Could not open the printer. Turn it off and on, close Print Master and nRF Connect, then try again.',
 copied:'Copied.',stop:'Stop receiving',wait:'Waiting for photos.',lost:'Connection lost. Reconnecting...',got:'Arrived {t}',print1:'Print',del:'Delete',
@@ -110,7 +111,7 @@ function words(){document.documentElement.lang=L;document.querySelectorAll('[dat
   $('lang').textContent=L=='my'?'English':'မြန်မာ';$('lang').lang=L=='my'?'en':'my';document.title=t('title');
   $('conn').textContent=t(out?'conned':'conn');$('listen').textContent=t(es?'stop':'listen');say(...last);showBox()}
 // ---------- settings ----------
-const DEF={dx:8.5,dy:0,dark:0,heat:2,gap:5,flip:false,side:true};
+const DEF={dx:8.5,dy:0.5,dark:0,heat:2,gap:5,flip:false,side:true};
 let S={...DEF}; try{S={...DEF,...JSON.parse(localStorage.getItem('m128')||'{}')}}catch(e){}
 const show=()=>{for(const k in DEF)typeof DEF[k]=='boolean'?$(k).checked=S[k]:$(k).value=S[k]};
 const keep=()=>{try{localStorage.setItem('m128',JSON.stringify(S))}catch(e){}};
@@ -207,19 +208,19 @@ const ruler=()=>sheet(HEAD,x=>{
   x.fillRect(0,100,HEAD,1);
   for(let m=0;m<=30;m++){const Y=Math.min(H-1,m*8);x.fillRect(216,Y,m%5?10:22,1);if(m%5==0&&m&&m!=15)x.fillText(m,256,Math.min(236,Y+7))}
   x.font='bold 26px sans-serif';x.fillText('TOP',160,40);x.beginPath();x.moveTo(110,42);x.lineTo(124,16);x.lineTo(138,42);x.fill()});
-function shadeSheet(){const v=[5,10,15,20,25,30,35,40,45,50,60,100],t=new Float32Array(W*H);
-  const txt=sheet(W,x=>{x.font='bold 17px sans-serif';v.forEach((p,i)=>x.fillText(p,40+i%4*80,16+(i/4|0)*80))});
+function shadeSheet(last){const v=[5,10,15,20,25,30,35,40,45,50,60,100],t=new Float32Array(W*H);
+  const txt=sheet(W,x=>{x.font='bold 17px sans-serif';v.forEach((p,i)=>x.fillText(i==11&&last||p,40+i%4*80,16+(i/4|0)*80))});
   v.forEach((p,i)=>{const X=6+i%4*80,Y=22+(i/4|0)*80;for(let y=0;y<50;y++)for(let q=0;q<68;q++)t[(Y+y)*W+X+q]=p/100});
   const o=dither(t);txt.forEach((b,i)=>{if(b)o[i]=1});return o}
 
 // ---------- TSPL ----------
 const enc=s=>new TextEncoder().encode(s);
-function job(o,w,x0,y0){ // full-width label image, 1 bit per dot, 0 = black
+function job(o,w,x0,y0,heat=S.heat){ // full-width label image, 1 bit per dot, 0 = black
   const wb=HEAD/8,buf=new Uint8Array(wb*H).fill(255);
   for(let y=0;y<H;y++)for(let x=0;x<w;x++)if(o[y*w+x]){
     let X=x+x0,Y=y+y0;if(S.flip){X=(w-1-x)+x0;Y=(H-1-y)+y0}
     if(X>=0&&X<HEAD&&Y>=0&&Y<H)buf[Y*wb+(X>>3)]&=~(128>>(X&7))}
-  const head=enc(`\r\nSIZE 48 mm,30 mm\r\nGAP ${S.gap} mm,0 mm\r\nDIRECTION 0,0\r\nREFERENCE 0,0\r\nDENSITY ${S.heat}\r\nCLS\r\nBITMAP 0,0,${wb},${H},0,`);
+  const head=enc(`\r\nSIZE 48 mm,30 mm\r\nGAP ${S.gap} mm,0 mm\r\nDIRECTION 0,0\r\nREFERENCE 0,0\r\nDENSITY ${heat}\r\nCLS\r\nBITMAP 0,0,${wb},${H},0,`);
   const tail=enc('\r\nPRINT 1,1\r\n'),all=new Uint8Array(head.length+buf.length+tail.length);
   all.set(head);all.set(buf,head.length);all.set(tail,head.length+buf.length);return all}
 
@@ -247,7 +248,7 @@ async function send(b){
     catch(e){if(i==0&&size>20){size=20;continue}throw e}
     i+=part.length;$('bar').value=i/b.length}}
 async function run(make,done){
-  if(busy)return false;let ok=false;busy=true;const bs=['go','conn','align','shades'],was=bs.map(b=>$(b).disabled);bs.forEach(b=>$(b).disabled=true);
+  if(busy)return false;let ok=false;busy=true;const bs=['go','conn','align','shades','heats'],was=bs.map(b=>$(b).disabled);bs.forEach(b=>$(b).disabled=true);
   try{await connect();if(make){say('sending');await send(make());ok=true;say(done)}else say('okconn')}
   catch(e){e.name=='NotFoundError'?say('nopick'):say(e.message,true);if(e.name=='NotFoundError')dev=null}
   finally{busy=false;bs.forEach((b,i)=>$(b).disabled=was[i]);if(img)$('go').disabled=false;$('bar').hidden=true;$('bar').value=0}return ok}
@@ -255,6 +256,7 @@ const ox=()=>Math.round(S.dx*8),oy=()=>Math.round(S.dy*8);
 $('conn').onclick=()=>run();
 $('go').onclick=()=>run(()=>job(dots||photoDots(),W,ox(),oy()),'sent');
 $('align').onclick=()=>run(()=>job(ruler(),HEAD,0,0),'sentA');
+$('heats').onclick=()=>run(()=>{const a=[4,7,10].map(h=>job(shadeSheet('Heat '+h),W,ox(),oy(),h)),b=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let k=0;for(const x of a){b.set(x,k);k+=x.length}return b},'sentH');
 $('shades').onclick=()=>run(()=>job(shadeSheet(),W,ox(),oy()),'sentS');
 
 // ---------- printing from far away ----------
