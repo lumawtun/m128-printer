@@ -111,7 +111,7 @@ function words(){document.documentElement.lang=L;document.querySelectorAll('[dat
   $('lang').textContent=L=='my'?'English':'မြန်မာ';$('lang').lang=L=='my'?'en':'my';document.title=t('title');
   $('conn').textContent=t(out?'conned':'conn');$('listen').textContent=t(es?'stop':'listen');say(...last);showBox()}
 // ---------- settings ----------
-const DEF={dx:8.5,dy:0.5,dark:0,heat:7,gap:5,flip:false,side:true};
+const DEF={dx:8.5,dy:0.5,dark:2,heat:7,gap:5,flip:false,side:true};
 let S={...DEF}; try{S={...DEF,...JSON.parse(localStorage.getItem('m128s2')||'{}')}}catch(e){}
 const show=()=>{for(const k in DEF)typeof DEF[k]=='boolean'?$(k).checked=S[k]:$(k).value=S[k]};
 const keep=()=>{try{localStorage.setItem('m128s2',JSON.stringify(S))}catch(e){}};

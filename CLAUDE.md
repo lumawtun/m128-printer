@@ -40,6 +40,7 @@ Default heat is 7 (`DENSITY 7`). Measured from one phone photo of the heat test,
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Printed darkness, heat 7 | 4 | 8 | 14 | 22 | 31 | 39 | 49 | 62 | 77 | 87 | 94 | 100 |
 
+- **Photos confirmed on the real printer** (portrait, 29 Dec 2026). Overall darkness 0 left faces a little pale, 2 looked right, so `dark` defaults to 2. The sender's page uses its own default, so family photos get it too.
 - `CAL` in `index.html` holds this curve. It only fits heat 7. If the heat default changes, measure again with the page's shade or heat test.
 - Heat 4 still loses light shades. Heat 10 fills in the darks (45% already prints about 90%).
 - Heat numbers here do not match the density numbers in Phomemo's app: 2 there prints far darker than `DENSITY 2`.
