@@ -25,6 +25,9 @@ Do not commit personal photos, the printer's serial number or its Bluetooth addr
 | 49535343-fe7d-4ae5-8fa9-9fafd205e455 | 49535343-8841-43f4-a8d4-ecbe34729bb3 | 49535343-1e4d-4bd9-ba61-23c647249616 |
 | e7810a71-73ae-499d-8c15-faa9aef0c3f2 | bef8d6c9-9c21-4c9e-b632-bd58c1009f9f | same |
 
+- **The page's own print job works** (alignment label printed 29 Dec 2026 from a Windows laptop): connection, 128-byte writes, `SIZE 48 mm`, bitmap polarity and `DIRECTION 0,0` are all right.
+- The label covers about 8.9 mm to 48.5 mm of the head, measured from that ruler. The head ends at 48 mm, so the last 0.5 mm on the right cannot print. Default `dx` = 8.5.
+- Single-dot rows printed faint at `DENSITY 2`, while text was solid. Check with the page's shade test before trusting `CAL`.
 - 203 dpi (8 dots per mm). Loaded roll: 40 x 30 mm die-cut labels, so 320 x 240 dots.
 - Only one device can hold the connection. Solid blue power light = connected. Close Print Master, nRF Connect and other tabs first.
 - Prints black only. The "256 Grayscale" filter in Phomemo's app gave the same result as "Standard".
@@ -49,13 +52,9 @@ Measured from a phone photo of a test chart printed through Phomemo's app at den
 
 ## Guesses, not yet tested
 
-- Head width 48 mm (384 dots), label starting about 8 mm from the left. Estimated from how the self-test text was cut off. Default `dx` = 8.
-- `SIZE 48 mm,30 mm` with the image offset inside a full-width bitmap, instead of `SIZE 40 mm`.
+- Vertical position. The first alignment label printed about 3 mm low, but it was the first print after a self-test, so the paper may have started off position. Needs a second alignment label.
 - Label gap of about 5 mm, estimated from photos. Measure it with a ruler.
-- Bitmap polarity: 0 bit = black, as in standard TSPL. If a print comes out inverted, remove the inversion in `job()`.
-- `DIRECTION 0,0`. If prints are upside down, use the "Turn print upside down" setting.
 - `DENSITY 2` in TSPL may not equal "2" in Phomemo's app.
-- BLE writes: 128-byte chunks with response, falling back to 20 bytes if the first write fails.
 - Whether continuous paper (`GAP 0 mm,0 mm`) works.
 
 ## What is sent for one label
@@ -65,7 +64,7 @@ Measured from a phone photo of a test chart printed through Phomemo's app at den
 BITMAP 0,0,48,240,0,<11520 raw bytes>\r\nPRINT 1,1\r\n
 ```
 
-The bytes start right after the last comma of `BITMAP`. This was checked against a mock printer only.
+The bytes start right after the last comma of `BITMAP`.
 
 ## Testing
 
