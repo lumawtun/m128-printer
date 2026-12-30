@@ -28,39 +28,31 @@ Do not commit personal photos, the printer's serial number or its Bluetooth addr
 - **The page's own print job works** (alignment label printed 29 Dec 2026 from a Windows laptop): connection, 128-byte writes, `SIZE 48 mm`, bitmap polarity and `DIRECTION 0,0` are all right.
 - The label covers about 8.9 mm to 48.5 mm of the head, measured from that ruler. The head ends at 48 mm, so the last 0.5 mm on the right cannot print. Default `dx` = 8.5.
 - Vertical position repeats well: two labels in a row both printed about 0.8 to 1 mm high. Default `dy` = 0.5 centres the photo in what can be printed. The real gap is about 6 mm; `GAP 5 mm` still lines up, so the gap sensor is doing the work.
-- Shade test through our own code at `DENSITY 2` is much lighter than the app's: 5% vanishes, 25% looks lighter than 20%, and 50 to 60% is not solid. So `CAL` (measured through the app) is wrong for our jobs. Next step: heat test at 4, 7 and 10, pick one, then re-measure `CAL`.
-- Single-dot rows printed faint at `DENSITY 2`, while text was solid. Check with the page's shade test before trusting `CAL`.
 - 203 dpi (8 dots per mm). Loaded roll: 40 x 30 mm die-cut labels, so 320 x 240 dots.
 - Only one device can hold the connection. Solid blue power light = connected. Close Print Master, nRF Connect and other tabs first.
 - Prints black only. The "256 Grayscale" filter in Phomemo's app gave the same result as "Standard".
 
 ## Shade calibration
 
-Measured from a phone photo of a test chart printed through Phomemo's app at density 2, so treat it as approximate:
+Default heat is 7 (`DENSITY 7`). Measured from one phone photo of the heat test, each patch against the paper beside it, so good to a few percent:
 
-| Dots sent | Printed darkness |
-|---|---|
-| 5% | about 9% (uneven lighting, low confidence) |
-| 10% | 18% |
-| 15% | 29% |
-| 20% | 54% |
-| 30% | 78% |
-| 40% | about 95% |
-| 50% and up | solid black |
+| Dots sent | 5 | 10 | 15 | 20 | 25 | 30 | 35 | 40 | 45 | 50 | 60 | 100 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Printed darkness, heat 7 | 4 | 8 | 14 | 22 | 31 | 39 | 49 | 62 | 77 | 87 | 94 | 100 |
 
-- Density 1 lost the lightest shades. 2 and 3 were nearly identical. Density does not fix dark areas.
-- `CAL` in `index.html` holds this curve. `tone()` does auto levels, brightening and local contrast. `dither()` is serpentine Floyd-Steinberg.
-- If photos look wrong, print the page's shade test (sent through our own code), then update `CAL`.
+- `CAL` in `index.html` holds this curve. It only fits heat 7. If the heat default changes, measure again with the page's shade or heat test.
+- Heat 4 still loses light shades. Heat 10 fills in the darks (45% already prints about 90%).
+- Heat numbers here do not match the density numbers in Phomemo's app: 2 there prints far darker than `DENSITY 2`.
+- `tone()` does auto levels, brightening and local contrast. `dither()` is serpentine Floyd-Steinberg with a little fixed grain.
 
 ## Guesses, not yet tested
 
-- `DENSITY 2` in TSPL may not equal "2" in Phomemo's app.
 - Whether continuous paper (`GAP 0 mm,0 mm`) works.
 
 ## What is sent for one label
 
 ```
-\r\nSIZE 48 mm,30 mm\r\nGAP 5 mm,0 mm\r\nDIRECTION 0,0\r\nREFERENCE 0,0\r\nDENSITY 2\r\nCLS\r\n
+\r\nSIZE 48 mm,30 mm\r\nGAP 5 mm,0 mm\r\nDIRECTION 0,0\r\nREFERENCE 0,0\r\nDENSITY 7\r\nCLS\r\n
 BITMAP 0,0,48,240,0,<11520 raw bytes>\r\nPRINT 1,1\r\n
 ```
 
