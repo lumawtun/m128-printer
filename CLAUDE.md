@@ -79,9 +79,11 @@ The bytes start right after the last comma of `BITMAP`. This was checked against
 
 - English / Burmese toggle. English text lives in the HTML (`data-t`) and `EN`; Burmese in `MY`. Add both when adding text. The Burmese has not been checked by a native speaker yet.
 - "Print from far away": the printer side makes a link ending in `#send=<secret>`. That link opens a sender-only page, in Burmese by default. The secret never goes in the repo.
-- The sender dithers the photo, then sends the 9600-byte label as 4 AES-GCM encrypted messages through ntfy.sh (`RELAY`). Topic and key are both derived from the secret. ntfy.sh keeps messages about 12 hours and has per-visitor limits. Each message must stay under 4096 bytes.
+- The sender dithers the photo, then sends the label (9 byte header + 9600 bytes) as one AES-GCM encrypted MQTT 5 message to every broker in `RELAYS`. Topic and key are both derived from the secret. Messages are retained with a 12 hour expiry and cleared after printing or deleting. Labels go to `<topic>/j/<id>`, print receipts to `<topic>/a/<id>`.
+- The brokers are public test brokers (HiveMQ, EMQX): no uptime promise, fine for testing. `Wire` is a small hand-written MQTT client, so there is no library.
+- ntfy.sh does not work for this: since 16 December 2026 it rejects messages sent from other websites.
 - The printer side must have the page open, connected and receiving. It approves each label unless "Print as they arrive" is on (10 an hour at most).
-- To self-host later, run ntfy and change `RELAY`.
+- To self-host later, run an MQTT 5 broker with WebSockets over TLS and change `RELAYS`.
 
 ## Doom notes
 
